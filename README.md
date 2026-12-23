@@ -4,7 +4,7 @@
 
 A security-focused CI/CD and deployment platform for a containerized Python API on AWS, designed to demonstrate how application code can move from a protected GitHub repository to a private Amazon ECS Fargate runtime through **identity federation, supply-chain security, least-privilege IAM, deployment governance, runtime monitoring, and auditable evidence**.
 
-> **Portfolio status:** Complete and comprehensively validated in a NonProd AWS environment.  
+> **Portfolio status:** Complete and comprehensively validated in a NonProd AWS environment.\
 > This project is intentionally presented as a security-engineering portfolio, not as a production or regulated healthcare service.
 
 ## What This Project Demonstrates
@@ -123,19 +123,19 @@ This separation limits the blast radius of a compromised workflow or AWS role.
 
 ## Key Design Decisions
 
-**No static CI credentials**  
+**No static CI credentials**\
 GitHub authenticates to AWS through OIDC and short-lived role sessions.
 
-**Immutable deployment identity**  
+**Immutable deployment identity**\
 Application deployments use ECR `sha256` digests rather than `latest` or another mutable tag.
 
-**Fail closed rather than fail open**  
+**Fail closed rather than fail open**\
 Untrusted provenance, HIGH/CRITICAL vulnerabilities, unhealthy runtime state, ambiguous rollback state, or invalid deployment inputs stop the workflow.
 
-**Deployment authority does not imply repository-write authority**  
+**Deployment authority does not imply repository-write authority**\
 The deployment workflow can produce sanitized evidence artifacts but cannot commit evidence back to the repository. Durable evidence must pass through the normal protected pull-request path.
 
-**Human notification endpoints stay private**  
+**Human notification endpoints stay private**\
 Terraform manages the SNS topic and routing controls, while the private human subscription is kept outside Terraform state and the public repository.
 
 ## Project Scope
