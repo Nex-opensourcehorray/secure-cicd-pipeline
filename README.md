@@ -149,3 +149,11 @@ The architecture and control implementation are complete and validated. The firs
 This project gave me practical experience designing and validating:
 
 **AWS IAM · GitHub OIDC · Cross-account role chaining · Terraform · GitHub Actions · Docker · Amazon ECR · Amazon ECS Fargate · VPC security · Supply-chain security · DevSecOps · SAST/SCA/IaC scanning · Runtime monitoring · Incident/rollback analysis · Security evidence engineering**
+
+## License
+
+This project uses the **MIT + NO CLAUDE License (MITNC-1.0)** to support learning and reuse while reserving rights against the parties identified in Section 2. Eligible users may use, modify, and share the work, including for commercial purposes, subject to the license terms.
+
+The exclusion applies to Anthropic, its affiliates, and the other parties and systems defined in Section 2, including covered Claude services. It covers activities such as scraping, model training, and evaluation. When redistributing the work, preserve the required notices and carry forward the exclusion.
+
+See [LICENSE](LICENSE) for the full terms.
