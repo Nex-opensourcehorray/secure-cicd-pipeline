@@ -1,17 +1,25 @@
-FROM python:3.14.7-alpine3.24@sha256:9e9fde4d32eedce0b661d9ab91e826b62dddf28e928c230ec55f1866cac66b01 AS builder
+FROM python:3.14.11-alpine3.24@sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7 AS base
+
+RUN apk add --no-cache \
+    'busybox>=1.37.0-r35' \
+    'busybox-binsh>=1.37.0-r35' \
+    'sqlite-libs>=3.54.1-r1' \
+    'ssl_client>=1.37.0-r35' \
+    'zlib>=1.3.2-r1'
+
+FROM base AS builder
 
 WORKDIR /build
 
 COPY requirements.txt ./
 
-RUN apk add --no-cache 'zlib>=1.3.2-r1' \
-    && python -m venv /opt/venv \
+RUN python -m venv /opt/venv \
     && /opt/venv/bin/python -m pip install --no-cache-dir --disable-pip-version-check --require-hashes -r requirements.txt \
     && /opt/venv/bin/python -m pip uninstall --yes pip setuptools \
     && rm -rf /opt/venv/lib/python3.14/site-packages/pip* \
         /opt/venv/lib/python3.14/site-packages/setuptools*
 
-FROM python:3.14.7-alpine3.24@sha256:9e9fde4d32eedce0b661d9ab91e826b62dddf28e928c230ec55f1866cac66b01
+FROM base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -19,8 +27,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN apk add --no-cache 'zlib>=1.3.2-r1' \
-    && python -m pip uninstall --yes pip setuptools \
+RUN python -m pip uninstall --yes pip setuptools \
     && rm -rf /usr/local/lib/python3.14/ensurepip \
         /usr/local/lib/python3.14/site-packages/pip* \
         /usr/local/lib/python3.14/site-packages/setuptools* \
